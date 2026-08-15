@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Gestión de Usuarios</h2>
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card mb-4">
+            <div class="card-header">Nuevo Usuario</div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('admin_crear_usuario') }}">
+                    <div class="mb-2">
+                        <input type="text" name="username" class="form-control" placeholder="Usuario" required>
+                    </div>
+                    <div class="mb-2">
+                        <input type="password" name="password" class="form-control" placeholder="Contraseña" required>
+                    </div>
+                    <div class="mb-2">
+                        <input type="text" name="nombre" class="form-control" placeholder="Nombre" required>
+                    </div>
+                    <div class="mb-2">
+                        <input type="text" name="apellido" class="form-control" placeholder="Apellido" required>
+                    </div>
+                    <div class="mb-2">
+                        <input type="email" name="email" class="form-control" placeholder="Email">
+                    </div>
+                    <div class="mb-2">
+                        <select name="rol" class="form-select" id="rolSelect" required>
+                            <option value="">Seleccionar Rol</option>
+                            <option value="Administrador">Administrador</option>
+                            <option value="Medico">Médico</option>
+                            <option value="Enfermera">Enfermera</option>
+                            <option value="Paciente">Paciente</option>
+                        </select>
+                    </div>
+                    <div class="mb-2" id="especialidadDiv" style="display:none">
+                        <input type="text" name="especialidad" class="form-control" placeholder="Especialidad">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Crear Usuario</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-users"></i> Usuarios Registrados
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Nombre Completo</th>
+                                <th>Rol</th>
+                                <th>Contraseña</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for u in usuarios %}
+                            <tr>
+                                <td><strong>{{ u.username }}</strong></td>
+                                <td>{{ u.nombre_completo() }}</td>
+                                <td>
+                                    <span class="badge 
+                                        {% if u.rol == 'Administrador' %}bg-danger
+                                        {% elif u.rol == 'Medico' %}bg-primary
+                                        {% elif u.rol == 'Enfermera' %}bg-success
+                                        {% else %}bg-secondary{% endif %}">
+                                        {{ u.rol }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {% if u.rol == 'Paciente' %}
+                                        {% set paciente = Paciente.query.filter_by(id_usuario=u.id_usuario).first() %}
+                                        {% if paciente %}
+                                            <code class="text-primary">{{ paciente.generar_contraseña() }}</code>
+                                            <button class="btn btn-sm btn-outline-secondary ms-1" onclick="copiarTexto('{{ paciente.generar_contraseña() }}')" title="Copiar">
+                                                <i class="fas fa-copy"></i>
+                                            </button>
+                                        {% else %}
+                                            <span class="text-muted">No asignada</span>
+                                        {% endif %}
+                                    {% elif u.rol == 'Administrador' %}
+                                        <code class="text-danger">admin123</code>
+                                    {% elif u.rol == 'Medico' %}
+                                        <code class="text-primary">medico123</code>
+                                    {% elif u.rol == 'Enfermera' %}
+                                        <code class="text-success">enfermera123</code>
+                                    {% else %}
+                                        <span class="text-muted">********</span>
+                                    {% endif %}
+                                 </td>
+                                <td>{{ u.email or '-' }}</td>
+                             </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function copiarTexto(texto) {
+    navigator.clipboard.writeText(texto).then(() => {
+        alert('Contraseña copiada');
+    });
+}
+
+document.getElementById('rolSelect')?.addEventListener('change', function() {
+    const especialidadDiv = document.getElementById('especialidadDiv');
+    especialidadDiv.style.display = this.value === 'Medico' ? 'block' : 'none';
+});
+</script>
+{% endblock %}

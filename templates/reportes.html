@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Reportes y Estadísticas</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Atenciones por Mes</div>
+            <div class="card-body">
+                <canvas id="atencionesChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Top Diagnósticos</div>
+            <div class="card-body">
+                {% for d in diagnosticos_top %}
+                <div class="d-flex justify-content-between mb-2">
+                    <span>{{ d.nombre }}</span>
+                    <span class="badge bg-primary">{{ d.cantidad }} casos</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+new Chart(document.getElementById('atencionesChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'],
+        datasets: [{
+            label: 'Atenciones',
+            data: {{ citas_por_mes|tojson }},
+            backgroundColor: '#1a73e8'
+        }]
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Registrar Atención Médica</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">Datos del Paciente</div>
+            <div class="card-body">
+                <p><strong>{{ paciente.nombre_completo() }}</strong></p>
+                <p>CI: {{ paciente.ci }}</p>
+                <p>Edad: {{ paciente.edad() }} años</p>
+                <p>Alergias: {{ paciente.alergias or 'Ninguna' }}</p>
+                <p>Condiciones: {{ paciente.condiciones_cronicas or 'Ninguna' }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">Citas / Fichas Pendientes</div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('medico_guardar_atencion') }}">
+                    <div class="mb-3">
+                        <label>Seleccionar atención</label>
+                        <select name="id_cita" class="form-select" required>
+                            <option value="">Seleccionar</option>
+                            {% for c in citas %}
+                            <option value="{{ c.id_cita }}">
+                                {{ c.tipo }} - {{ c.fecha.strftime('%d/%m/%Y') }} {{ c.hora }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Diagnóstico</label>
+                        <textarea name="diagnostico" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label>Tratamiento</label>
+                        <textarea name="tratamiento" class="form-control" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Registrar Atención</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

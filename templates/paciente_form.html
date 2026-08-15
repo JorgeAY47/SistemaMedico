@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>{% if paciente %}Editar{% else %}Nuevo{% endif %} Paciente</h2>
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>CI *</label>
+                    <input type="text" name="ci" class="form-control" value="{{ paciente.ci if paciente else '' }}" required>
+                    <small class="text-muted">Los últimos 4 dígitos del CI se usarán para generar el usuario</small>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Fecha Nacimiento</label>
+                    <input type="date" name="fecha_nacimiento" class="form-control" value="{{ paciente.fecha_nacimiento if paciente else '' }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Nombre *</label>
+                    <input type="text" name="nombre" class="form-control" value="{{ paciente.nombre if paciente else '' }}" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Apellido *</label>
+                    <input type="text" name="apellido" class="form-control" value="{{ paciente.apellido if paciente else '' }}" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label>Sexo</label>
+                    <select name="sexo" class="form-select">
+                        <option value="">Seleccionar</option>
+                        <option value="Masculino" {% if paciente and paciente.sexo == 'Masculino' %}selected{% endif %}>Masculino</option>
+                        <option value="Femenino" {% if paciente and paciente.sexo == 'Femenino' %}selected{% endif %}>Femenino</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label>Teléfono</label>
+                    <input type="text" name="telefono" class="form-control" value="{{ paciente.telefono if paciente else '' }}">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label>Dirección</label>
+                    <input type="text" name="direccion" class="form-control" value="{{ paciente.direccion if paciente else '' }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Alergias</label>
+                    <textarea name="alergias" class="form-control" rows="2">{{ paciente.alergias if paciente else '' }}</textarea>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Condiciones Crónicas</label>
+                    <textarea name="condiciones_cronicas" class="form-control" rows="2">{{ paciente.condiciones_cronicas if paciente else '' }}</textarea>
+                </div>
+            </div>
+            
+            {% if not paciente %}
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> 
+                Al registrar el paciente, se generará automáticamente:
+                <ul class="mb-0 mt-2">
+                    <li><strong>Usuario:</strong> primeras 2 letras del apellido + primeras 2 letras del nombre + últimos 4 dígitos del CI</li>
+                    <li><strong>Contraseña:</strong> mismas reglas con "41001" al final</li>
+                </ul>
+            </div>
+            {% endif %}
+            
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{{ url_for('enfermera_pacientes') }}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

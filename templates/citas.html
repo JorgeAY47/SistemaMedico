@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Gestión de Citas / Fichas</h2>
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card mb-4">
+            <div class="card-header">Nueva Cita o Ficha</div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('enfermera_crear_cita') }}">
+                    <div class="mb-3">
+                        <label>Paciente</label>
+                        <select name="id_paciente" class="form-select" required>
+                            <option value="">Seleccionar</option>
+                            {% for p in pacientes %}
+                            <option value="{{ p.id_paciente }}">{{ p.nombre_completo() }} ({{ p.ci }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Médico</label>
+                        <select name="id_medico" class="form-select" required>
+                            <option value="">Seleccionar</option>
+                            {% for m in medicos %}
+                            <option value="{{ m.id_medico }}">{{ m.nombre_completo() }} - {{ m.especialidad }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Tipo</label>
+                        <select name="tipo" class="form-select" id="tipoSelect" onchange="toggleFechaHora()">
+                            <option value="Cita">Cita (programar fecha y hora)</option>
+                            <option value="Ficha">Ficha (fecha y hora actual)</option>
+                        </select>
+                    </div>
+                    <div id="fechaHoraGroup">
+                        <div class="mb-3">
+                            <label>Fecha</label>
+                            <input type="date" name="fecha" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label>Hora</label>
+                            <input type="time" name="hora" class="form-control">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Registrar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header">Citas Programadas</div>
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>Médico</th>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Tipo</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for c in citas %}
+                        <tr>
+                            <td>{{ c.paciente.nombre_completo() }}</td>
+                            <td>{{ c.medico.nombre_completo() }}</td>
+                            <td>{{ c.fecha.strftime('%d/%m/%Y') }}</td>
+                            <td>{{ c.hora }}</td>
+                            <td>{{ c.tipo }}</td>
+                            <td>
+                                {% if c.estado == 'Pendiente' %}
+                                    <span class="badge bg-warning">Pendiente</span>
+                                {% elif c.estado == 'Atendido' %}
+                                    <span class="badge bg-success">Atendido</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Cancelado</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleFechaHora() {
+    var tipo = document.getElementById('tipoSelect').value;
+    var div = document.getElementById('fechaHoraGroup');
+    if (tipo == 'Ficha') {
+        div.style.display = 'none';
+    } else {
+        div.style.display = 'block';
+    }
+}
+</script>
+{% endblock %}

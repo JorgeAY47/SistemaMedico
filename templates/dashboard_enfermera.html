@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Panel de Enfermera</h2>
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h3>{{ total_pacientes }}</h3>
+                <p>Pacientes Registrados</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <h3>{{ citas_hoy }}</h3>
+                <p>Citas Hoy</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">Acciones</div>
+            <div class="card-body">
+                <a href="{{ url_for('enfermera_nuevo_paciente') }}" class="btn btn-primary">Registrar Paciente</a>
+                <a href="{{ url_for('enfermera_pacientes') }}" class="btn btn-secondary">Lista de Pacientes</a>
+                <a href="{{ url_for('enfermera_citas') }}" class="btn btn-info">Registrar cita</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

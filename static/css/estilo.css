@@ -1,0 +1,32 @@
+body {
+    background: #f0f2f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card {
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    background: #f8f9fa;
+    border-bottom: 2px solid #1a73e8;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: #1a73e8;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: #0d5cb6;
+}
+
+.table-hover tbody tr:hover {
+    background: #e8f0fe;
+}
+
+.badge {
+    padding: 5px 10px;
+}

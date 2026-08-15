@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Panel de Administrador</h2>
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h3>{{ total_pacientes }}</h3>
+                <p>Pacientes</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <h3>{{ total_citas_pendientes }}</h3>
+                <p>Citas Pendientes</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h3>{{ total_atenciones }}</h3>
+                <p>Atenciones Realizadas</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h3>{{ total_usuarios }}</h3>
+                <p>Usuarios</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Acciones Rápidas</div>
+            <div class="card-body">
+                <a href="{{ url_for('admin_usuarios') }}" class="btn btn-primary">Gestionar Usuarios</a>
+                <a href="{{ url_for('enfermera_pacientes') }}" class="btn btn-secondary">Ver Pacientes</a>
+                <a href="{{ url_for('reportes') }}" class="btn btn-info">Ver Reportes</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

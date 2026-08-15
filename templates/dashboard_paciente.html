@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Mi Historial Médico</h2>
+{% if paciente %}
+<div class="card mt-4">
+    <div class="card-header">Datos Personales</div>
+    <div class="card-body">
+        <p><strong>Nombre:</strong> {{ paciente.nombre_completo() }}</p>
+        <p><strong>CI:</strong> {{ paciente.ci }}</p>
+        <p><strong>Teléfono:</strong> {{ paciente.telefono or '-' }}</p>
+    </div>
+</div>
+{% endif %}
+
+<div class="card mt-4">
+    <div class="card-header">Atenciones Médicas</div>
+    <div class="card-body">
+        {% if atenciones %}
+            {% for a in atenciones %}
+            <div class="border-bottom mb-3 pb-3">
+                <p><strong>Fecha:</strong> {{ a.fecha_atencion.strftime('%d/%m/%Y %H:%M') }}</p>
+                <p><strong>Diagnóstico:</strong> {{ a.diagnostico or '-' }}</p>
+                <p><strong>Tratamiento:</strong> {{ a.tratamiento or '-' }}</p>
+                <p><strong>Médico:</strong> {{ a.medico_rel.nombre_completo() if a.medico_rel else '-' }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted">No hay atenciones registradas</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
